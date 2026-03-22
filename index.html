@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal CSIPRC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script>
+// 🔐 PROTEÇÃO COM TOKEN (MELHORADA)
+const token = localStorage.getItem("token");
+
+if (!token) {
+  window.location.href = "login.html";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+  <img src="assets/brasao.png" class="logo-left">
+
+  <h1>PORTAL INTEGRADO CSIPRC - REGIÃO DOS COCAIS</h1>
+
+  <div style="display:flex; align-items:center; gap:15px;">
+    <img src="assets/logo-funac.png" class="logo-right">
+
+    <!-- 🔴 BOTÃO SAIR -->
+    <button onclick="logout()" class="logout-btn">
+      SAIR
+    </button>
+  </div>
+</header>
+
+<main>
+
+<h2>BEM-VINDO AO PORTAL OPERACIONAL</h2>
+
+<div class="banner">
+  <img src="assets/logo-csiprc.png" alt="Logo CSIPRC">
+</div>
+
+<div class="cards">
+
+  <div class="card blue" data-link="https://sistema-csiprc-2026.vercel.app/">
+    <div class="icon">📋</div>
+    <h3>RELATÓRIOS DO CENTRO CSIPRC</h3>
+    <p>Administração, Educação e Gestão Geral</p>
+    <button>ACESSAR SISTEMA</button>
+  </div>
+
+  <div class="card red" data-link="https://relatorio-seguranca-timon.vercel.app/">
+    <div class="icon">🛡️</div>
+    <h3>RELATÓRIOS DE SEGURANÇA</h3>
+    <p>Ocorrências, Plantões e Monitoramento</p>
+    <button>ACESSAR SISTEMA</button>
+  </div>
+
+  <div class="card green" data-link="https://gestao-viagens-csiprc.vercel.app/">
+    <div class="icon">🚗</div>
+    <h3>GESTÃO DE DIÁRIAS E VIAGENS</h3>
+    <p>Frota, Solicitações e Contas</p>
+    <button>ACESSAR SISTEMA</button>
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 FUNAC / CSIPRC. Região dos Cocais.
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+// 🔓 LOGOUT
+function logout() {
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
+// 🔥 MELHORIA: abrir sistema ao clicar no card inteiro
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", () => {
+    const link = card.getAttribute("data-link");
+    if (link) {
+      window.open(link, "_blank");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

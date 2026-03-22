@@ -1,0 +1,319 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* BODY COM GRADIENTE ANIMADO */
+body {
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
+  background: linear-gradient(-45deg, #667eea, #764ba2, #ff758c, #42e695);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* CAMADA DE LUZ */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,229,255,0.25), transparent),
+    radial-gradient(circle at 80% 30%, rgba(255,61,0,0.25), transparent),
+    radial-gradient(circle at 50% 80%, rgba(0,230,118,0.25), transparent);
+  filter: blur(100px);
+  z-index: -1;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 70px;
+  margin: 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* LOGOS */
+.logo-left {
+  width: 130px;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+  transition: 0.4s;
+}
+
+.logo-right {
+  width: 140px;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+  transition: 0.4s;
+}
+
+.logo-left:hover,
+.logo-right:hover {
+  transform: scale(1.15) rotate(2deg);
+}
+
+/* TÍTULO */
+header h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 1px;
+  text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+/* 🔴 BOTÃO SAIR (NOVO) */
+.logout-btn {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(45deg, #ff3d00, #ff9800);
+  box-shadow: 0 0 15px rgba(255,61,0,0.6);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* brilho passando */
+.logout-btn::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: 0.6s;
+}
+
+.logout-btn:hover::after {
+  left: 100%;
+}
+
+/* hover */
+.logout-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,61,0,1);
+}
+
+/* MAIN */
+main {
+  text-align: center;
+}
+
+/* TEXTO */
+h2 {
+  margin-top: 20px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.95;
+}
+
+/* BANNER */
+.banner {
+  background: linear-gradient(45deg, #ffd600, #ffab00);
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 12px;
+  margin-bottom: 60px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: pulseBanner 2s infinite;
+}
+
+@keyframes pulseBanner {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.banner img {
+  width: 170px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+  width: 330px;
+  padding: 55px 30px;
+  border-radius: 25px;
+  backdrop-filter: blur(25px);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BRILHO INTERNO */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+  top: -50%;
+  left: -50%;
+  transition: 0.5s;
+}
+
+.card:hover::before {
+  top: -20%;
+  left: -20%;
+}
+
+/* ENTRADA */
+.card {
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeUp 1s forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.3s; }
+.card:nth-child(2) { animation-delay: 0.6s; }
+.card:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HOVER */
+.card:hover {
+  transform: translateY(-12px) scale(1.05);
+}
+
+/* CORES */
+.blue { box-shadow: 0 0 30px rgba(0,229,255,0.7); }
+.red { box-shadow: 0 0 30px rgba(255,61,0,0.7); }
+.green { box-shadow: 0 0 30px rgba(0,230,118,0.7); }
+
+/* ÍCONE */
+.icon {
+  font-size: 75px;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* TEXTO */
+.card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 35px;
+}
+
+/* BOTÕES */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+/* GRADIENTES */
+.blue button {
+  background: linear-gradient(45deg, #00e5ff, #2196f3);
+}
+
+.red button {
+  background: linear-gradient(45deg, #ff3d00, #ff9800);
+}
+
+.green button {
+  background: linear-gradient(45deg, #00e676, #4caf50);
+}
+
+/* BRILHO */
+button::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: 0.6s;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin-top: 70px;
+  padding: 20px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+  }
+
+  .logo-left, .logo-right {
+    width: 100px;
+  }
+
+  .card {
+    width: 90%;
+  }
+}

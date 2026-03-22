@@ -1,0 +1,21 @@
+body {
+  background: #111;
+  color: white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.box {
+  background:#222;
+  padding:40px;
+  border-radius:10px;
+}
+
+input, select, button {
+  display:block;
+  margin:10px 0;
+  padding:10px;
+  width:100%;
+}
